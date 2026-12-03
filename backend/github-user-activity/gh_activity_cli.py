@@ -36,7 +36,7 @@ def main():
         return error(e)
 
     try:
-        user_activityies = user_activity.query_user(command)
+        user_activities = user_activity.query_user(command)
         print(user_activity.treat_data())
 
     except OSError as e:

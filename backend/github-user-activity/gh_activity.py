@@ -1,6 +1,9 @@
-import urllib
+import urllib.request as request
 import json
+import os
 from enum import Enum
+
+DATA_DIR = "data"
 
 class Types(Enum):
     PUSH = "PushEvent"
@@ -40,13 +43,24 @@ class GHActivity:
 
     def query_user(self, username):
         QUERY = f"https://api.github.com/users/{username}/events"
-        self.user_activities = urllib.request.get(QUERY).json()
-        with open(f"backend/github-user-activity/data/{username}_activity.json", "w", encoding="utf-8") as f:
-            json.dump(self.user_activities, f, indent=4, ensure_ascii=False)
+        self.user_activities = json.loads(request.urlopen(QUERY).read())
+        self.save(username)
         return self.user_activities
+
+    def save(self, username):
+        os.makedirs(DATA_DIR, exist_ok=True)
+        FILE = os.path.join(DATA_DIR, f"{username}_activity.json")
+        with open(FILE, "w", encoding="utf-8") as f:
+            json.dump(self.user_activities, f, indent=4, ensure_ascii=False)
 
     def treat_data(self):
         counts = {}
         for e in self.user_activities:
             key = (e["type"], e["repo"]["name"])
             counts[key] = counts.get(key, 0) + 1
+
+        return self.user_activities
+
+teste = GHActivity()
+
+teste.query_user("enzslv4")
