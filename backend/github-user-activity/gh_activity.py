@@ -76,9 +76,3 @@ class GHActivity:
         
         return frases
 
-# teste = GHActivity("enzslv4")
-
-# teste.query_user()
-# dados = teste.treat_data()
-
-# print(dados)
