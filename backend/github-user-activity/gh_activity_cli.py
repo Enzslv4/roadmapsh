@@ -1,26 +1,20 @@
-from gh_activity import GHActivity, QueryFileError
+from gh_activity import GHActivity
+import urllib.error
 import sys
 
 USAGE = """\
 Usage:
-  github-activity <username>
+  github-activity "<username>"
 """
 
-def error(message):
-    print(f"Error: {message}", file=sys.stderr)
+def treate_error(error, username):
+    if error.code == 404:
+        print(f"Error: user {username} not found.", file=sys.stderr)
+    elif error.code == 403:
+        print("Error: reached requests limit: 60.", file=sys.stderr)
+    else:
+        print(f"Error: {error.code}", file=sys.stderr)
     return 1
-
-def parseId(value):
-    value = value.strip()
-    return int(value) if value.isdigit() else None
-
-def printTasks(tasks):
-    if not tasks:
-        print("No tasks found.")
-        return
-    for task in tasks:
-        print(f"[{task['id']}] {task['description']} ({task['status']}) "
-            f"- updated {task['updatedAt']}")
 
 def main():
     args = sys.argv[1:]
@@ -28,19 +22,25 @@ def main():
         print(USAGE)
         return 1
 
-    command, params = args[0], args[1:]
+    username = args[0]
+
+    user_activity = GHActivity(username)
 
     try:
-        user_activity = GHActivity()
-    except QueryFileError as e:
-        return error(e)
-
-    try:
-        user_activities = user_activity.query_user(command)
-        print(user_activity.treat_data())
-
+        user_activity.query_user()
+        treated_data = user_activity.treat_data()
+        if not treated_data:
+            print("No recent activity.")
+        for activity in treated_data:
+            print(activity)
+    except urllib.error.HTTPError as e:
+        return treate_error(e, username)
+    except urllib.error.URLError as e:
+        print("Failed to connect to the internet.")
+        return 1
     except OSError as e:
-        return error(f"could not save tasks ({e})")
+        print(f"Error: {e}")
+        return 1
 
 if __name__ == "__main__":
     sys.exit(main())

@@ -3,7 +3,7 @@ import json
 import os
 from enum import Enum
 
-DATA_DIR = "/backend/github-user-activity/data"
+DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 
 class Types(Enum):
     PUSH = "PushEvent"
@@ -33,9 +33,6 @@ class Types(Enum):
     TEAM_ADD = "TeamAddEvent"
     DISCUSSION = "DiscussionEvent"
     SPONSORSHIP = "SponsorshipEvent"
-
-class QueryFileError(Exception):
-    """Raised when the JSON file exists but can't be used."""
 
 class GHActivity:
     def __init__(self, username):
