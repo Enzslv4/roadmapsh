@@ -3,13 +3,13 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "expense_tracker"
+name = "e-tracker"
 version = "0.1.0"
 description = "Expense tracker task from roadmap.sh"
 requires-python = ">=3.8"
 
 [project.scripts]
-expense_tracker = "expense_tracker:main"
+e-tracker = "expense_tracker_cli:main"
 
 [tool.setuptools]
-py-modules = ["expense_tracker", "expense_tracker_cli", "data"]
+py-modules = ["expense_tracker", "expense_tracker_cli"]
