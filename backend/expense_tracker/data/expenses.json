@@ -1,0 +1,26 @@
+[
+    {
+        "id": 59221,
+        "date": "18/12/2026",
+        "description": "Almoço",
+        "amount": 30.0
+    },
+    {
+        "id": 51728,
+        "date": "18/12/2026",
+        "description": "Lanche",
+        "amount": 15.0
+    },
+    {
+        "id": 51708,
+        "date": "18/12/2026",
+        "description": "Café da Manhã",
+        "amount": 20.0
+    },
+    {
+        "id": 90064,
+        "date": "18/12/2026",
+        "description": "Limpeza",
+        "amount": 50.0
+    }
+]

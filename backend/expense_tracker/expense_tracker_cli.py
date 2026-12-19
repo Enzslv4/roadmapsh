@@ -37,17 +37,22 @@ def main():
     user_expenses = ExpenseTracker()
 
     if args.command == "add":
-        print(f"Adicionando '{args.description}' com montante {args.amount}")
+        print('Adicionando Despesa...')
+        user_expenses.add(args.description, args.amount)
     elif args.command == "list":
-        print(f"Listando tudo")
+        if not user_expenses.expenses:
+            print("Lista vazia, por favor crie uma despesa primeiro.")
+            return
+        print(f"Listando tudo\n")
+        user_expenses.list()
     elif args.command == "summary":
-        print(f"Mostrando sumário para o mes {args.month}")
+        user_expenses.summary(args.month)
     elif args.command == "delete":
-        print('Deletando despesa ', args.id)
+        user_expenses.delete(args.id)
     elif args.command == "update":
         if args.description is None and args.amount is None:
             d_update.error("Informe pelo menos --description ou --amount")
-        print(f"Editando {args.id}: description={args.description}, amount={args.amount}")
+        user_expenses.update(args.id, args.description, args.amount)
 
     try:
         pass
